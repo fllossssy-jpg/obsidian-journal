@@ -2,23 +2,29 @@
   "name": "Obsidian Journal",
   "short_name": "Obsidian",
   "description": "Personal trading journal, analytics & economic news",
-  "start_url": "./",
+  "start_url": "/obsidian-journal/",
+  "scope": "/obsidian-journal/",
   "display": "standalone",
   "orientation": "portrait-primary",
   "background_color": "#f4f4f2",
   "theme_color": "#f4f4f2",
   "icons": [
     {
-      "src": "./apple-touch-icon.png",
-      "sizes": "1024x1024",
+      "src": "/obsidian-journal/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/obsidian-journal/icon-192.png",
+      "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "./icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
+      "src": "/obsidian-journal/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
