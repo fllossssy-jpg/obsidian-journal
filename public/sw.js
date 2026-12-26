@@ -1,5 +1,5 @@
-const CACHE_NAME = 'obsidian-journal-v3';
-const STATIC_ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg', './apple-touch-icon.png'];
+const CACHE_NAME = 'obsidian-journal-v4';
+const STATIC_ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
