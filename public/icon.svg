@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <radialGradient id="obsBg" cx="50%" cy="44%" r="72%">
+      <stop offset="0%" stop-color="#22130c"/>
+      <stop offset="56%" stop-color="#0b0807"/>
+      <stop offset="100%" stop-color="#050404"/>
+    </radialGradient>
+    <linearGradient id="obsCopper" x1="88" y1="72" x2="420" y2="440" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF5EB"/>
+      <stop offset="28%" stop-color="#FFB37A"/>
+      <stop offset="58%" stop-color="#8A4219"/>
+      <stop offset="84%" stop-color="#3F3F46"/>
+      <stop offset="100%" stop-color="#D4D4D8"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#obsBg)"/>
+  <path
+    d="M256 96L374 156L412 272L354 384L256 416L146 376L100 256L152 140L256 96Z
+       M256 154L188 188L158 256L188 334L256 360L322 334L352 262L326 190L256 154Z"
+    fill="url(#obsCopper)"
+    fill-rule="evenodd"
+  />
+</svg>
