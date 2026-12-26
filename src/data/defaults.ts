@@ -172,10 +172,10 @@ export const todayStr = () => new Date().toISOString().slice(0, 10);
 
 export const DEFAULT_PLAN: DailyPlan = {
   date: todayStr(),
-  bias: 'Bullish above PDH on NAS100; watch London low sweep.',
-  keyLevels: 'PDH / PDL, NY Open 09:30, H1 FVG',
-  ruleReminders: 'Max 1.5% risk. Wait for MSS confirmation.',
-  avoid: 'No entries 10 min before/after red folder news.',
+  bias: '',
+  keyLevels: '',
+  ruleReminders: '',
+  avoid: '',
   checklistDate: todayStr(),
 };
 
@@ -491,9 +491,9 @@ export const SAMPLE_NEWS: NewsItem[] = [
 ];
 
 export const INITIAL_STORE: JournalStore = {
-  trades: SAMPLE_TRADES,
+  trades: [],
   tagGroups: DEFAULT_TAG_GROUPS,
-  notes: SAMPLE_NOTES,
+  notes: [],
   plan: DEFAULT_PLAN,
   checklist: DEFAULT_CHECKLIST,
   settings: DEFAULT_SETTINGS,
