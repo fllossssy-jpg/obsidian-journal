@@ -1,7 +1,7 @@
 import { INITIAL_STORE, todayStr } from '../data/defaults';
 import { JournalStore } from '../types';
 
-const STORAGE_KEY = 'mercury_journal_personal_v1';
+const STORAGE_KEY = 'obsidian_journal_clean_v1';
 
 export function loadStore(): JournalStore {
   try {
