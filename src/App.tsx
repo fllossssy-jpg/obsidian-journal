@@ -215,7 +215,7 @@ export default function App() {
             {/* Brand */}
             <button onClick={() => setTab('home')} className="flex items-center gap-2.5 shrink-0">
               <BrandMark size={30} />
-              <span className="font-semibold text-[15px] tracking-tight">Obsidian</span>
+              <span className="font-semibold text-[15px] tracking-tight">Kuro</span>
             </button>
 
             {/* Desktop Center Floating Pill Nav */}
