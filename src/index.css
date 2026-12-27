@@ -3,44 +3,45 @@
 @tailwind utilities;
 
 :root {
-  --bg: #050506;
-  --glow-1: rgba(184, 255, 44, 0.14);
-  --glow-2: rgba(160, 175, 195, 0.12);
-  --accent: #b8ff2c;
-  --accent-ink: #070a02;
-  --surface: rgba(13, 14, 15, 0.88);
-  --surface-solid: #0e0f10;
-  --surface-elevated: rgba(20, 22, 24, 0.96);
-  --surface-hover: rgba(184, 255, 44, 0.055);
-  --border: rgba(255, 255, 255, 0.09);
-  --border-strong: rgba(184, 255, 44, 0.3);
-  --text: #f3f5f0;
-  --text-muted: #8a9188;
-  --text-subtle: #555c54;
-  --pill-bg: rgba(11, 12, 13, 0.84);
+  --bg: #060506;
+  --glow-1: rgba(168, 28, 46, 0.22);
+  --glow-2: rgba(218, 214, 210, 0.12);
+  --accent: #e8e4de;
+  --accent-ink: #090809;
+  --crimson: #c42b3e;
+  --surface: rgba(17, 16, 18, 0.68);
+  --surface-solid: #100f11;
+  --surface-elevated: rgba(26, 24, 27, 0.9);
+  --surface-hover: rgba(255, 255, 255, 0.055);
+  --border: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(255, 255, 255, 0.24);
+  --text: #f1eee9;
+  --text-muted: #938e8a;
+  --text-subtle: #5c5754;
+  --pill-bg: rgba(18, 17, 20, 0.72);
   --card-radius: 16px;
-  --pos: #b8ff2c;
-  --neg: #ff4458;
-  --pos-mono: #f3f5f0;
-  --neg-mono: #8a9188;
+  --pos: #e6ebe4;
+  --neg: #d94657;
+  --pos-mono: #f1eee9;
+  --neg-mono: #a39a96;
 }
 
 html[data-theme='light'] {
-  --bg: #f1f2ee;
-  --surface: rgba(255, 255, 255, 0.94);
-  --surface-solid: #ffffff;
-  --surface-elevated: rgba(244, 246, 240, 0.98);
+  --bg: #f1efec;
+  --surface: rgba(255, 255, 255, 0.82);
+  --surface-solid: #faf8f5;
+  --surface-elevated: rgba(255, 255, 255, 0.96);
   --surface-hover: rgba(0, 0, 0, 0.04);
-  --border: rgba(0, 0, 0, 0.1);
+  --border: rgba(0, 0, 0, 0.09);
   --border-strong: rgba(0, 0, 0, 0.22);
-  --text: #0b0c0a;
-  --text-muted: #525750;
-  --text-subtle: #828880;
-  --pill-bg: rgba(255, 255, 255, 0.88);
-  --pos: #15803d;
-  --neg: #dc2626;
-  --pos-mono: #0b0c0a;
-  --neg-mono: #686e66;
+  --text: #121011;
+  --text-muted: #5f5956;
+  --text-subtle: #8c8581;
+  --pill-bg: rgba(255, 255, 255, 0.82);
+  --pos: #14532d;
+  --neg: #b91c1c;
+  --pos-mono: #121011;
+  --neg-mono: #6e6763;
 }
 
 * {
@@ -69,7 +70,7 @@ h2,
   letter-spacing: -0.025em;
 }
 
-/* Prevent iOS Safari auto-zoom when tapping inputs on iPhone 17 Pro */
+/* Prevent iOS Safari auto-zoom on iPhone 17 Pro */
 @media (max-width: 640px) {
   input,
   select,
@@ -83,40 +84,35 @@ h2,
   font-variant-numeric: tabular-nums;
 }
 
-/* 2093 Tactical void backdrop + subtle lime aura + carbon grid */
+/* ADL Cinematic smoke + liquid chrome light + muted crimson aura */
 .mercury-bg {
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(55% 42% at 50% -6%, var(--glow-1) 0%, transparent 66%),
-    radial-gradient(50% 45% at 92% 96%, var(--glow-2) 0%, transparent 68%),
-    radial-gradient(45% 40% at 8% 85%, var(--glow-1) 0%, transparent 72%),
-    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
-    var(--bg);
-  background-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px, 100% 100%;
-  transition: background 0.35s ease;
+    radial-gradient(60% 42% at 22% -8%, rgba(232, 228, 222, 0.16) 0%, transparent 65%),
+    radial-gradient(52% 48% at 88% 102%, var(--glow-1) 0%, transparent 68%),
+    radial-gradient(46% 36% at 50% 45%, rgba(255, 255, 255, 0.04) 0%, transparent 72%),
+    linear-gradient(155deg, #0b0a0c 0%, #060506 48%, #10080a 100%);
+  transition: background 0.4s ease;
 }
 
 html[data-theme='light'] .mercury-bg {
   background:
-    radial-gradient(55% 40% at 85% 0%, var(--glow-2) 0%, transparent 65%),
-    linear-gradient(to right, rgba(0, 0, 0, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+    radial-gradient(55% 40% at 85% 0%, rgba(168, 28, 46, 0.07) 0%, transparent 65%),
+    radial-gradient(50% 40% at 15% 100%, rgba(0, 0, 0, 0.04) 0%, transparent 65%),
     var(--bg);
-  background-size: 100% 100%, 36px 36px, 36px 36px, 100% 100%;
 }
 
-/* Subtle film grain + scanline sheen */
+/* Subtle 35mm cinema grain */
 .mercury-grain {
   position: fixed;
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  opacity: 0.035;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 .app-shell {
@@ -133,52 +129,75 @@ html[data-theme='light'] .mercury-bg {
   }
 }
 
+/* Liquid chrome smoked-glass panels with specular reflections */
 .m-card {
-  background: var(--surface);
+  position: relative;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.01) 42%, rgba(0, 0, 0, 0.14) 100%),
+    var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--card-radius);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.07),
-    0 12px 32px rgba(0, 0, 0, 0.45);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04),
+    0 18px 44px rgba(0, 0, 0, 0.56);
+  backdrop-filter: blur(28px) saturate(135%);
+  -webkit-backdrop-filter: blur(28px) saturate(135%);
+  transition: border-color 0.22s ease, box-shadow 0.22s ease;
 }
 
 html[data-theme='dark'] .m-card:hover {
-  border-color: rgba(184, 255, 44, 0.18);
+  border-color: rgba(255, 255, 255, 0.22);
 }
 
 html[data-theme='light'] .m-card {
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.04);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.96) 0%, rgba(246, 244, 241, 0.82) 100%),
+    var(--surface);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 10px 28px rgba(0, 0, 0, 0.06);
 }
 
+/* Liquid mercury glass pills (header & iPhone bottom nav) */
 .m-pill {
-  background: var(--pill-bg);
-  border: 1px solid var(--border);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.02) 100%),
+    var(--pill-bg);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 12px 36px rgba(0, 0, 0, 0.52);
-  backdrop-filter: blur(26px);
-  -webkit-backdrop-filter: blur(26px);
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.35),
+    0 16px 40px rgba(0, 0, 0, 0.58);
+  backdrop-filter: blur(30px) saturate(150%);
+  -webkit-backdrop-filter: blur(30px) saturate(150%);
 }
 
 html[data-theme='light'] .m-pill {
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+  border-color: rgba(0, 0, 0, 0.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 8px 24px rgba(0, 0, 0, 0.08);
 }
 
+/* Sculpted chrome/ivory accent buttons */
 .m-btn-accent {
-  background: var(--accent);
-  color: var(--accent-ink);
+  background: linear-gradient(180deg, #f5f2ed 0%, #cfc9c2 100%);
+  color: #0b0a0c;
   font-weight: 700;
   letter-spacing: 0.01em;
-  box-shadow: 0 0 22px color-mix(in srgb, var(--accent) 32%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 6px 20px rgba(0, 0, 0, 0.45);
   transition: transform 0.14s ease, opacity 0.14s ease, box-shadow 0.14s ease;
 }
 
-.m-btn-accent:hover {
-  opacity: 0.94;
-  box-shadow: 0 0 28px color-mix(in srgb, var(--accent) 48%, transparent);
+html[data-theme='dark'] .m-btn-accent:hover {
+  opacity: 0.95;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 0 24px rgba(196, 43, 62, 0.28),
+    0 8px 24px rgba(0, 0, 0, 0.5);
 }
 
 .m-btn-accent:active {
@@ -199,9 +218,9 @@ html[data-theme='light'] .m-input {
 }
 
 .m-input:focus {
-  border-color: var(--accent);
+  border-color: rgba(232, 228, 222, 0.55);
   background: var(--surface-elevated);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 18%, transparent);
+  box-shadow: 0 0 0 2px rgba(196, 43, 62, 0.18);
 }
 
 .pnl-pos {
