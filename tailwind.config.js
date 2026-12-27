@@ -4,9 +4,10 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+        sans: ['Space Grotesk', 'system-ui', '-apple-system', 'sans-serif'],
+        display: ['Syne', 'Space Grotesk', 'sans-serif'],
         mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
-        serif: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        serif: ['Syne', 'Space Grotesk', 'sans-serif'],
       },
     },
   },
