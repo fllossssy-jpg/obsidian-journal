@@ -18,13 +18,22 @@ export function loadStore(): JournalStore {
       ...t,
       symbol: t.symbol === 'USTEC' ? 'NAS100' : t.symbol,
     }));
+    const styleVerKey = 'kuro_style_2093_applied';
+    const rawSettings = { ...INITIAL_STORE.settings, ...(parsed.settings ?? {}) };
+    if (!localStorage.getItem(styleVerKey)) {
+      rawSettings.appearance = 'dark';
+      rawSettings.themeId = 'aurora';
+      rawSettings.accentColor = '#B8FF2C';
+      rawSettings.cardRoundness = 16;
+      localStorage.setItem(styleVerKey, '1');
+    }
     return {
       trades,
       tagGroups: parsed.tagGroups ?? INITIAL_STORE.tagGroups,
       notes: parsed.notes ?? INITIAL_STORE.notes,
       plan: { ...plan, checklistDate: today },
       checklist,
-      settings: { ...INITIAL_STORE.settings, ...(parsed.settings ?? {}) },
+      settings: rawSettings,
     };
   } catch {
     return INITIAL_STORE;
