@@ -5,7 +5,6 @@ import {
   Palette,
   Settings,
   Download,
-  PanelRightOpen,
   EyeOff,
   Eye,
   Sparkles,
@@ -71,14 +70,6 @@ export const MoreSheet: React.FC<Props> = ({
       action: () => {
         onClose();
         onOpenThemes();
-      },
-    },
-    {
-      label: 'Today Plan',
-      icon: PanelRightOpen,
-      action: () => {
-        onClose();
-        onOpenSidebar();
       },
     },
     {
