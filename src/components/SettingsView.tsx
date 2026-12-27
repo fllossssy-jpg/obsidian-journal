@@ -44,7 +44,7 @@ export const SettingsView: React.FC<Props> = ({
     <div className="space-y-4 max-w-3xl">
       <div>
         <h1 className="text-2xl font-semibold tracking-tight">Settings</h1>
-        <p className="text-xs text-muted mt-0.5">Personal Obsidian Journal · Clean edition (Vantage ready)</p>
+        <p className="text-xs text-muted mt-0.5">Personal Kuro Journal · NAS100 · UK100 · XAUUSD</p>
       </div>
 
       {/* Vantage Import */}
