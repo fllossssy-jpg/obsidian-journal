@@ -1,5 +1,5 @@
-const CACHE_NAME = 'obsidian-journal-v4';
-const STATIC_ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
+const CACHE_NAME = 'kuro-journal-v1';
+const STATIC_ASSETS = ['./', './index.html', './manifest.webmanifest', './kuro-icon-180.png', './kuro-icon-192.png', './kuro-icon-512.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
