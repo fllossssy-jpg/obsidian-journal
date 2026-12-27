@@ -199,7 +199,7 @@ export const TradeDetailModal: React.FC<Props> = ({
               {/* Metrics strip */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                 <div className="rounded-2xl p-3 border" style={{ borderColor: 'var(--border)', background: 'var(--surface-hover)' }}>
-                  <p className="text-[10px] uppercase tracking-wider text-muted">Obsidian scale</p>
+                  <p className="text-[10px] uppercase tracking-wider text-muted">Kuro scale</p>
                   <p className="text-base font-mono font-semibold mt-0.5">
                     {scale.score} <span className="text-xs text-muted font-sans font-normal">· {scale.label}</span>
                   </p>
