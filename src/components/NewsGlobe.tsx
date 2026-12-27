@@ -1,11 +1,13 @@
 import React, { useEffect, useRef } from 'react';
+import { feature } from 'topojson-client';
+import landAtlas from 'world-atlas/land-110m.json';
 
 interface Hub {
   id: 'USD' | 'GBP' | 'EUR';
   label: string;
   city: string;
-  lat: number; // degrees
-  lon: number; // degrees
+  lat: number;
+  lon: number;
   assets: string;
 }
 
@@ -31,51 +33,27 @@ function latLonToVec(latDeg: number, lonDeg: number): [number, number, number] {
   ];
 }
 
-// Rough stylized continent clusters for an editorial dotted-globe look
-const LAND_CLUSTERS: Array<[number, number, number]> = [
-  // North America
-  [48, -100, 22], [36, -96, 16], [58, -110, 14], [25, -102, 8],
-  // South America
-  [-12, -58, 16], [-30, -64, 11],
-  // Europe
-  [50, 10, 12], [58, 20, 10], [44, 2, 7],
-  // Africa
-  [12, 18, 20], [-14, 24, 16],
-  // Asia
-  [54, 72, 24], [36, 102, 22], [22, 78, 14], [60, 122, 18], [32, 48, 12],
-  // Australia
-  [-25, 134, 12],
-];
-
-function generateDots(): Array<[number, number, number]> {
-  const dots: Array<[number, number, number]> = [];
-  for (let lat = -70; lat <= 75; lat += 6) {
-    const step = Math.max(6, Math.round(6 / Math.max(0.25, Math.cos((lat * Math.PI) / 180))));
-    for (let lon = -180; lon < 180; lon += step) {
-      let isLand = false;
-      for (const [clat, clon, rad] of LAND_CLUSTERS) {
-        const dlat = lat - clat;
-        let dlon = lon - clon;
-        if (dlon > 180) dlon -= 360;
-        if (dlon < -180) dlon += 360;
-        // Deterministic pseudo-noise for organic jagged coastlines
-        const wobble = Math.sin(lat * 0.45 + lon * 0.3) * 3.5;
-        if (Math.hypot(dlat, dlon * 0.72) < rad + wobble) {
-          isLand = true;
-          break;
-        }
+// Precompute 3D unit-sphere rings from real Natural Earth 110m coastline geometry
+const LAND_RINGS: Array<Array<[number, number, number]>> = (() => {
+  const geo: any = feature(landAtlas as any, (landAtlas as any).objects.land);
+  const rings: Array<Array<[number, number, number]>> = [];
+  for (const feat of geo.features || []) {
+    const geom = feat.geometry;
+    if (!geom) continue;
+    const polys = geom.type === 'Polygon' ? [geom.coordinates] : geom.type === 'MultiPolygon' ? geom.coordinates : [];
+    for (const poly of polys) {
+      for (const ring of poly) {
+        if (!Array.isArray(ring) || ring.length < 3) continue;
+        rings.push(ring.map(([lon, lat]: [number, number]) => latLonToVec(lat, lon)));
       }
-      if (isLand) dots.push(latLonToVec(lat, lon));
     }
   }
-  return dots;
-}
-
-const GLOBE_DOTS = generateDots();
+  return rings;
+})();
 
 export const NewsGlobe: React.FC<Props> = ({ activeRegion, onSelectRegion, highCount }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const rotRef = useRef({ lon: 0.4, lat: -0.35, targetLon: 0.4, dragging: false, lastX: 0 });
+  const rotRef = useRef({ lon: 0.35, lat: -0.45, targetLon: 0.35, dragging: false, lastX: 0 });
 
   useEffect(() => {
     if (activeRegion === 'USD') rotRef.current.targetLon = (74 * Math.PI) / 180;
@@ -96,7 +74,7 @@ export const NewsGlobe: React.FC<Props> = ({ activeRegion, onSelectRegion, highC
       pulse += 0.05;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const size = Math.min(canvas.parentElement?.clientWidth || 320, 340);
-      const h = 236;
+      const h = 248;
       if (canvas.width !== Math.floor(size * dpr) || canvas.height !== Math.floor(h * dpr)) {
         canvas.width = Math.floor(size * dpr);
         canvas.height = Math.floor(h * dpr);
@@ -108,14 +86,14 @@ export const NewsGlobe: React.FC<Props> = ({ activeRegion, onSelectRegion, highC
 
       const cx = size / 2;
       const cy = h / 2 + 2;
-      const r = 92;
+      const r = 98;
 
       const st = rotRef.current;
       if (!st.dragging) {
         if (activeRegion === 'all') {
-          st.lon += 0.004;
+          st.lon += 0.0038;
         } else {
-          st.lon += (st.targetLon - st.lon) * 0.06;
+          st.lon += (st.targetLon - st.lon) * 0.07;
         }
       }
 
@@ -132,61 +110,93 @@ export const NewsGlobe: React.FC<Props> = ({ activeRegion, onSelectRegion, highC
         return { x: cx + x1 * r, y: cy + y2 * r, z: z2 };
       };
 
-      // Outer atmospheric chrome-crimson halo
-      const halo = ctx.createRadialGradient(cx, cy, r * 0.5, cx, cy, r * 1.48);
-      halo.addColorStop(0, 'rgba(196, 43, 62, 0.14)');
-      halo.addColorStop(0.55, 'rgba(232, 228, 222, 0.06)');
+      // Atmospheric chrome-crimson halo
+      const halo = ctx.createRadialGradient(cx, cy, r * 0.52, cx, cy, r * 1.46);
+      halo.addColorStop(0, 'rgba(196, 43, 62, 0.16)');
+      halo.addColorStop(0.58, 'rgba(232, 228, 222, 0.07)');
       halo.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.fillStyle = halo;
       ctx.beginPath();
-      ctx.arc(cx, cy, r * 1.48, 0, Math.PI * 2);
+      ctx.arc(cx, cy, r * 1.46, 0, Math.PI * 2);
       ctx.fill();
 
-      // Dark glass sphere base
-      const sphere = ctx.createRadialGradient(cx - r * 0.35, cy - r * 0.35, r * 0.1, cx, cy, r);
-      sphere.addColorStop(0, 'rgba(42, 40, 44, 0.85)');
-      sphere.addColorStop(0.65, 'rgba(10, 9, 11, 0.92)');
-      sphere.addColorStop(1, 'rgba(4, 3, 5, 0.96)');
-      ctx.fillStyle = sphere;
+      // Clip inside sphere for crisp real coastlines
+      ctx.save();
       ctx.beginPath();
       ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      const sphere = ctx.createRadialGradient(cx - r * 0.35, cy - r * 0.35, r * 0.1, cx, cy, r);
+      sphere.addColorStop(0, 'rgba(42, 40, 46, 0.9)');
+      sphere.addColorStop(0.62, 'rgba(11, 10, 13, 0.95)');
+      sphere.addColorStop(1, 'rgba(4, 3, 5, 0.98)');
+      ctx.fillStyle = sphere;
       ctx.fill();
+      ctx.clip();
 
-      // Specular rim
-      ctx.strokeStyle = 'rgba(232, 228, 222, 0.24)';
-      ctx.lineWidth = 1;
-      ctx.stroke();
-
-      // Latitude rings
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.06)';
-      ctx.lineWidth = 0.7;
-      for (const lat of [-40, 0, 40]) {
+      // Subtle latitude / longitude graticule
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.055)';
+      ctx.lineWidth = 0.65;
+      for (const lat of [-60, -30, 0, 30, 60]) {
         ctx.beginPath();
         let started = false;
-        for (let lon = -180; lon <= 180; lon += 10) {
+        for (let lon = -180; lon <= 180; lon += 6) {
           const p = project(latLonToVec(lat, lon));
           if (p.z > 0) {
-            if (!started) {
-              ctx.moveTo(p.x, p.y);
-              started = true;
-            } else ctx.lineTo(p.x, p.y);
-          } else {
-            started = false;
-          }
+            if (!started) { ctx.moveTo(p.x, p.y); started = true; }
+            else ctx.lineTo(p.x, p.y);
+          } else started = false;
+        }
+        ctx.stroke();
+      }
+      for (let lon = -180; lon < 180; lon += 30) {
+        ctx.beginPath();
+        let started = false;
+        for (let lat = -85; lat <= 85; lat += 6) {
+          const p = project(latLonToVec(lat, lon));
+          if (p.z > 0) {
+            if (!started) { ctx.moveTo(p.x, p.y); started = true; }
+            else ctx.lineTo(p.x, p.y);
+          } else started = false;
         }
         ctx.stroke();
       }
 
-      // Land dots
-      for (const d of GLOBE_DOTS) {
-        const p = project(d);
-        if (p.z < -0.1) continue;
-        const alpha = Math.max(0.08, Math.min(0.85, (p.z + 0.1) * 0.72));
-        ctx.fillStyle = `rgba(232, 228, 222, ${alpha})`;
+      // Real Natural Earth continents (filled + crisp chrome coastline)
+      ctx.fillStyle = 'rgba(232, 228, 222, 0.16)';
+      ctx.strokeStyle = 'rgba(232, 228, 222, 0.78)';
+      ctx.lineWidth = 0.85;
+      ctx.lineJoin = 'round';
+      for (const ring of LAND_RINGS) {
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.z > 0.35 ? 1.45 : 1.0, 0, Math.PI * 2);
-        ctx.fill();
+        let drawing = false;
+        let hasFront = false;
+        for (let i = 0; i < ring.length; i++) {
+          const p = project(ring[i]);
+          if (p.z > 0) {
+            hasFront = true;
+            if (!drawing) {
+              ctx.moveTo(p.x, p.y);
+              drawing = true;
+            } else {
+              ctx.lineTo(p.x, p.y);
+            }
+          } else {
+            drawing = false;
+          }
+        }
+        if (hasFront) {
+          ctx.fill();
+          ctx.stroke();
+        }
       }
+
+      ctx.restore();
+
+      // Specular chrome outer rim
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(232, 228, 222, 0.28)';
+      ctx.lineWidth = 1.1;
+      ctx.stroke();
 
       // Pulsing hub beacons (New York / London / Frankfurt)
       for (const hub of NEWS_HUBS) {
@@ -196,7 +206,7 @@ export const NewsGlobe: React.FC<Props> = ({ activeRegion, onSelectRegion, highC
         const rad = 1 + 0.35 * Math.sin(pulse + (hub.id === 'USD' ? 0 : 1.8));
 
         if (isSelected) {
-          ctx.fillStyle = 'rgba(196, 43, 62, 0.25)';
+          ctx.fillStyle = 'rgba(196, 43, 62, 0.28)';
           ctx.beginPath();
           ctx.arc(p.x, p.y, 10 * rad, 0, Math.PI * 2);
           ctx.fill();
@@ -204,7 +214,7 @@ export const NewsGlobe: React.FC<Props> = ({ activeRegion, onSelectRegion, highC
 
         ctx.fillStyle = activeRegion === hub.id ? '#ff4d63' : '#c42b3e';
         ctx.beginPath();
-        ctx.arc(p.x, p.y, activeRegion === hub.id ? 4.2 : 3.2, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, activeRegion === hub.id ? 4.4 : 3.3, 0, Math.PI * 2);
         ctx.fill();
 
         ctx.fillStyle = '#f5f2ed';
@@ -242,7 +252,7 @@ export const NewsGlobe: React.FC<Props> = ({ activeRegion, onSelectRegion, highC
         </span>
       </div>
 
-      {/* Interactive 3D Globe */}
+      {/* Interactive 3D Real Earth Globe */}
       <div className="flex justify-center touch-pan-y select-none">
         <canvas
           ref={canvasRef}
