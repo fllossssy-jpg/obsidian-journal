@@ -44,7 +44,7 @@ export function exportBackupJson(store: JournalStore): void {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `obsidian-backup-${todayStr()}.json`;
+  a.download = `kuro-backup-${todayStr()}.json`;
   a.click();
   URL.revokeObjectURL(url);
 }
