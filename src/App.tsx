@@ -18,6 +18,7 @@ import { JournalSettings, JournalStore, NavTab, NewsItem, Note, Trade } from './
 import { exportBackupJson, loadStore, saveStore } from './utils/storage';
 import { fetchLiveEconomicNews, getNextHighImpactAlert } from './utils/liveNews';
 import { BrandMark } from './components/BrandMark';
+import { LiquidBackdrop } from './components/LiquidBackdrop';
 import { DashboardView } from './components/DashboardView';
 import { JournalView } from './components/JournalView';
 import { AnalyticsView } from './components/AnalyticsView';
@@ -206,6 +207,7 @@ export default function App() {
   return (
     <>
       <div className="mercury-bg" />
+      <LiquidBackdrop appearance={store.settings.appearance} />
       <div className="mercury-grain" />
 
       <div className="app-shell">
