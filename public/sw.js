@@ -1,5 +1,5 @@
-const CACHE_NAME = 'kuro-journal-v4';
-const STATIC_ASSETS = ['./', './index.html', './manifest.webmanifest', './kuro-icon-180.png', './kuro-icon-192.png', './kuro-icon-512.png'];
+const CACHE_NAME = 'kuro-journal-v5';
+const STATIC_ASSETS = ['./', './index.html', './manifest.webmanifest', './kuro-sun-180.png', './kuro-sun-192.png', './kuro-sun-512.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
