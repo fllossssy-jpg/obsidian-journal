@@ -74,8 +74,8 @@ body {
 h1,
 h2,
 .brand-word {
-  font-family: 'Syne', 'Space Grotesk', sans-serif;
-  letter-spacing: -0.025em;
+  font-family: 'Unbounded', 'Space Grotesk', sans-serif;
+  letter-spacing: -0.02em;
 }
 
 /* Prevent iOS Safari auto-zoom on iPhone 17 Pro */
@@ -292,6 +292,33 @@ html[data-theme='light'] .m-input {
 
 .animate-fade-in {
   animation: fadeIn 0.16s ease forwards;
+}
+
+@keyframes tabEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-tab-enter {
+  animation: tabEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.nav-spring-pill {
+  transition: transform 0.38s cubic-bezier(0.22, 1.18, 0.36, 1), opacity 0.2s ease;
+  background: linear-gradient(180deg, #f5f2ed 0%, #cfc9c2 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 4px 16px rgba(0, 0, 0, 0.38);
+}
+
+.nav-icon-active {
+  transform: translateY(-1px) scale(1.1);
 }
 
 button:focus-visible {
