@@ -33,14 +33,15 @@ function latLonToVec(latDeg: number, lonDeg: number): [number, number, number] {
   ];
 }
 
-// Precompute 3D unit-sphere rings from real Natural Earth 110m coastline geometry
+// Precompute 3D unit-sphere coastline rings from real Natural Earth 110m data
 const LAND_RINGS: Array<Array<[number, number, number]>> = (() => {
   const geo: any = feature(landAtlas as any, (landAtlas as any).objects.land);
   const rings: Array<Array<[number, number, number]>> = [];
   for (const feat of geo.features || []) {
     const geom = feat.geometry;
     if (!geom) continue;
-    const polys = geom.type === 'Polygon' ? [geom.coordinates] : geom.type === 'MultiPolygon' ? geom.coordinates : [];
+    const polys =
+      geom.type === 'Polygon' ? [geom.coordinates] : geom.type === 'MultiPolygon' ? geom.coordinates : [];
     for (const poly of polys) {
       for (const ring of poly) {
         if (!Array.isArray(ring) || ring.length < 3) continue;
@@ -120,14 +121,14 @@ export const NewsGlobe: React.FC<Props> = ({ activeRegion, onSelectRegion, highC
       ctx.arc(cx, cy, r * 1.46, 0, Math.PI * 2);
       ctx.fill();
 
-      // Clip inside sphere for crisp real coastlines
+      // Clip inside sphere
       ctx.save();
       ctx.beginPath();
       ctx.arc(cx, cy, r, 0, Math.PI * 2);
       const sphere = ctx.createRadialGradient(cx - r * 0.35, cy - r * 0.35, r * 0.1, cx, cy, r);
-      sphere.addColorStop(0, 'rgba(42, 40, 46, 0.9)');
-      sphere.addColorStop(0.62, 'rgba(11, 10, 13, 0.95)');
-      sphere.addColorStop(1, 'rgba(4, 3, 5, 0.98)');
+      sphere.addColorStop(0, 'rgba(46, 43, 50, 0.92)');
+      sphere.addColorStop(0.62, 'rgba(11, 10, 13, 0.96)');
+      sphere.addColorStop(1, 'rgba(4, 3, 5, 0.99)');
       ctx.fillStyle = sphere;
       ctx.fill();
       ctx.clip();
@@ -160,19 +161,15 @@ export const NewsGlobe: React.FC<Props> = ({ activeRegion, onSelectRegion, highC
         ctx.stroke();
       }
 
-      // Real Natural Earth continents (filled + crisp chrome coastline)
-      ctx.fillStyle = 'rgba(232, 228, 222, 0.16)';
-      ctx.strokeStyle = 'rgba(232, 228, 222, 0.78)';
-      ctx.lineWidth = 0.85;
-      ctx.lineJoin = 'round';
+      // Faint back-side coastlines for holographic depth
+      ctx.strokeStyle = 'rgba(232, 228, 222, 0.08)';
+      ctx.lineWidth = 0.7;
+      ctx.beginPath();
       for (const ring of LAND_RINGS) {
-        ctx.beginPath();
         let drawing = false;
-        let hasFront = false;
         for (let i = 0; i < ring.length; i++) {
           const p = project(ring[i]);
-          if (p.z > 0) {
-            hasFront = true;
+          if (p.z <= 0) {
             if (!drawing) {
               ctx.moveTo(p.x, p.y);
               drawing = true;
@@ -183,30 +180,59 @@ export const NewsGlobe: React.FC<Props> = ({ activeRegion, onSelectRegion, highC
             drawing = false;
           }
         }
-        if (hasFront) {
-          ctx.fill();
-          ctx.stroke();
+      }
+      ctx.stroke();
+
+      // Front-side crisp chrome coastlines (stroke-only: mathematically zero streaking/bleeding!)
+      ctx.strokeStyle = 'rgba(242, 238, 232, 0.9)';
+      ctx.lineWidth = 1.25;
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      for (const ring of LAND_RINGS) {
+        let drawing = false;
+        for (let i = 0; i < ring.length; i++) {
+          const p = project(ring[i]);
+          if (p.z > 0) {
+            if (!drawing) {
+              ctx.moveTo(p.x, p.y);
+              drawing = true;
+            } else {
+              ctx.lineTo(p.x, p.y);
+            }
+          } else {
+            drawing = false;
+          }
         }
       }
+      ctx.stroke();
+
+      // Soft inner glow under the chrome rim
+      const innerGloss = ctx.createRadialGradient(cx - r * 0.3, cy - r * 0.35, r * 0.05, cx, cy, r);
+      innerGloss.addColorStop(0, 'rgba(255, 255, 255, 0.08)');
+      innerGloss.addColorStop(0.55, 'rgba(0, 0, 0, 0)');
+      innerGloss.addColorStop(1, 'rgba(196, 43, 62, 0.14)');
+      ctx.fillStyle = innerGloss;
+      ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
 
       ctx.restore();
 
       // Specular chrome outer rim
       ctx.beginPath();
       ctx.arc(cx, cy, r, 0, Math.PI * 2);
-      ctx.strokeStyle = 'rgba(232, 228, 222, 0.28)';
-      ctx.lineWidth = 1.1;
+      ctx.strokeStyle = 'rgba(232, 228, 222, 0.3)';
+      ctx.lineWidth = 1.15;
       ctx.stroke();
 
       // Pulsing hub beacons (New York / London / Frankfurt)
       for (const hub of NEWS_HUBS) {
         const p = project(latLonToVec(hub.lat, hub.lon));
-        if (p.z < -0.05) continue;
+        if (p.z < -0.02) continue;
         const isSelected = activeRegion === hub.id || activeRegion === 'all';
         const rad = 1 + 0.35 * Math.sin(pulse + (hub.id === 'USD' ? 0 : 1.8));
 
         if (isSelected) {
-          ctx.fillStyle = 'rgba(196, 43, 62, 0.28)';
+          ctx.fillStyle = 'rgba(196, 43, 62, 0.3)';
           ctx.beginPath();
           ctx.arc(p.x, p.y, 10 * rad, 0, Math.PI * 2);
           ctx.fill();
