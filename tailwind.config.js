@@ -5,9 +5,9 @@ export default {
     extend: {
       fontFamily: {
         sans: ['Space Grotesk', 'system-ui', '-apple-system', 'sans-serif'],
-        display: ['Syne', 'Space Grotesk', 'sans-serif'],
+        display: ['Unbounded', 'Space Grotesk', 'sans-serif'],
         mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
-        serif: ['Syne', 'Space Grotesk', 'sans-serif'],
+        serif: ['Unbounded', 'Space Grotesk', 'sans-serif'],
       },
     },
   },
