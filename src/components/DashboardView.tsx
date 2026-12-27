@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import { ChecklistItem, JournalSettings, NewsItem, PeriodFilter, Trade } from '../types';
 import { computeWeeklyRisk } from '../utils/weeklyCoach';
+import { SessionBanner } from './SessionBanner';
 import {
   calcNetPnl,
   computeSummaryStats,
@@ -167,6 +168,9 @@ export const DashboardView: React.FC<Props> = ({
 
   return (
     <div className="space-y-4">
+      {/* Live Market Session HUD */}
+      <SessionBanner />
+
       {/* Period Selector Row + AI Coach Button */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="m-pill inline-flex items-center p-1 rounded-full gap-0.5 overflow-x-auto no-scrollbar max-w-full">
