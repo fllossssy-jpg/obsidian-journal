@@ -1,6 +1,7 @@
 ﻿import React, { useMemo, useState } from 'react';
 import { Clock, AlertTriangle, RefreshCw } from 'lucide-react';
 import { NewsItem } from '../types';
+import { NewsGlobe } from './NewsGlobe';
 
 interface Props {
   news: NewsItem[];
@@ -23,6 +24,11 @@ export const NewsView: React.FC<Props> = ({ news, isLive, onRefresh, refreshing 
       .sort((a, b) => new Date(a.time).getTime() - new Date(b.time).getTime());
   }, [news, impactFilter, currFilter]);
 
+  const highCount = useMemo(
+    () => filtered.filter((n) => n.impact === 'High').length,
+    [filtered]
+  );
+
   const timeUntil = (iso: string) => {
     const diffMs = new Date(iso).getTime() - Date.now();
     const absH = Math.round(Math.abs(diffMs) / 3600000);
@@ -38,7 +44,7 @@ export const NewsView: React.FC<Props> = ({ news, isLive, onRefresh, refreshing 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-2xl font-semibold tracking-tight">Economic News</h1>
+            <h1 className="text-2xl font-bold tracking-tight">NEWS</h1>
             <span
               className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full border"
               style={{
@@ -46,56 +52,41 @@ export const NewsView: React.FC<Props> = ({ news, isLive, onRefresh, refreshing 
                 color: isLive ? 'var(--pos)' : 'var(--text-muted)',
               }}
             >
-              {isLive ? 'Live' : 'Cache'}
+              {isLive ? '● LIVE' : 'CACHE'}
             </span>
           </div>
-          <p className="text-xs text-muted mt-0.5">
-            Фокус: Nasdaq (NAS100), UK100 и Золото (XAUUSD)
+          <p className="text-xs text-muted mt-0.5 font-mono">
+            NAS100 · UK100 · XAUUSD
           </p>
         </div>
         <button
           onClick={onRefresh}
-          className="px-3.5 py-2 rounded-full text-xs border flex items-center gap-1.5 hover:bg-black/5 transition"
+          className="px-3.5 py-2 rounded-full text-xs border flex items-center gap-1.5 hover:bg-white/10 transition active:scale-95"
           style={{ borderColor: 'var(--border)', background: 'var(--surface)' }}
         >
-          <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin' : ''}`} style={{ color: 'var(--accent)' }} />
+          <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin' : ''}`} />
           Обновить
         </button>
       </div>
 
-      {/* Filters */}
-      <div className="flex flex-wrap items-center gap-2">
-        <div className="m-pill inline-flex p-1 rounded-full gap-0.5">
-          {(['all', 'High', 'Medium'] as const).map((i) => (
-            <button
-              key={i}
-              onClick={() => setImpactFilter(i)}
-              className="px-3 py-1 rounded-full text-xs font-medium transition"
-              style={{
-                background: impactFilter === i ? 'var(--accent)' : 'transparent',
-                color: impactFilter === i ? 'var(--accent-ink)' : 'var(--text-muted)',
-              }}
-            >
-              {i === 'all' ? 'All impact' : i}
-            </button>
-          ))}
-        </div>
+      {/* Interactive 3D Rotating Macro Globe */}
+      <NewsGlobe activeRegion={currFilter} onSelectRegion={setCurrFilter} highCount={highCount} />
 
-        <div className="m-pill inline-flex p-1 rounded-full gap-0.5">
-          {(['all', 'USD', 'GBP', 'EUR'] as const).map((c) => (
-            <button
-              key={c}
-              onClick={() => setCurrFilter(c)}
-              className="px-3 py-1 rounded-full text-xs font-mono font-medium transition"
-              style={{
-                background: currFilter === c ? 'var(--accent)' : 'transparent',
-                color: currFilter === c ? 'var(--accent-ink)' : 'var(--text-muted)',
-              }}
-            >
-              {c === 'all' ? 'ALL' : c}
-            </button>
-          ))}
-        </div>
+      {/* Impact Filter */}
+      <div className="m-pill inline-flex p-1 rounded-full gap-0.5">
+        {(['all', 'High', 'Medium'] as const).map((i) => (
+          <button
+            key={i}
+            onClick={() => setImpactFilter(i)}
+            className="px-3.5 py-1.5 rounded-full text-xs font-medium transition"
+            style={{
+              background: impactFilter === i ? 'var(--accent)' : 'transparent',
+              color: impactFilter === i ? '#090809' : 'var(--text-muted)',
+            }}
+          >
+            {i === 'all' ? 'All impact' : i}
+          </button>
+        ))}
       </div>
 
       {/* Event List */}
@@ -111,8 +102,8 @@ export const NewsView: React.FC<Props> = ({ news, isLive, onRefresh, refreshing 
                     <span
                       className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full"
                       style={{
-                        background: isHigh ? 'rgba(220, 38, 38, 0.12)' : 'rgba(217, 119, 6, 0.14)',
-                        color: isHigh ? '#dc2626' : '#d97706',
+                        background: isHigh ? 'rgba(196, 43, 62, 0.2)' : 'rgba(232, 228, 222, 0.1)',
+                        color: isHigh ? '#ff6b7c' : 'var(--text)',
                       }}
                     >
                       {isHigh ? 'HIGH' : 'MEDIUM'}
@@ -127,7 +118,7 @@ export const NewsView: React.FC<Props> = ({ news, isLive, onRefresh, refreshing 
                   </div>
                   <h2 className="text-base font-semibold leading-snug">{item.title}</h2>
                 </div>
-                {isHigh && !isPast && <AlertTriangle className="w-4 h-4 text-red-500 shrink-0 mt-1" />}
+                {isHigh && !isPast && <AlertTriangle className="w-4 h-4 text-[#ff4d63] shrink-0 mt-1" />}
               </div>
 
               <p className="text-xs text-muted leading-relaxed">{item.summary}</p>
