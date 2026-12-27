@@ -19,6 +19,7 @@ import { exportBackupJson, loadStore, saveStore } from './utils/storage';
 import { fetchLiveEconomicNews, getNextHighImpactAlert } from './utils/liveNews';
 import { BrandMark } from './components/BrandMark';
 import { LiquidBackdrop } from './components/LiquidBackdrop';
+import { SplashIntro } from './components/SplashIntro';
 import { DashboardView } from './components/DashboardView';
 import { JournalView } from './components/JournalView';
 import { AnalyticsView } from './components/AnalyticsView';
@@ -46,6 +47,7 @@ export default function App() {
   const [coachOpen, setCoachOpen] = useState(false);
   const [selectedTradeId, setSelectedTradeId] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
+  const [showSplash, setShowSplash] = useState(true);
 
   const [news, setNews] = useState<NewsItem[]>(SAMPLE_NEWS);
   const [newsLive, setNewsLive] = useState(false);
@@ -206,6 +208,7 @@ export default function App() {
 
   return (
     <>
+      {showSplash && <SplashIntro onDone={() => setShowSplash(false)} />}
       <div className="mercury-bg" />
       <LiquidBackdrop appearance={store.settings.appearance} />
       <div className="mercury-grain" />
