@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 
 interface SessionInfo {
   name: string;
-  sub: string;
   active: boolean;
   countdown: string;
   hotAssets: string[];
@@ -26,7 +25,6 @@ function getSessionInfo(now: Date): SessionInfo {
   if (isOverlap) {
     return {
       name: 'LDN × NY',
-      sub: 'Пик ликвидности · только A+ сетапы',
       active: true,
       countdown: `до конца NY ${fmt(20)}`,
       hotAssets: ['NAS100', 'UK100', 'XAUUSD'],
@@ -35,7 +33,6 @@ function getSessionInfo(now: Date): SessionInfo {
   if (isNY) {
     return {
       name: 'NEW YORK',
-      sub: 'Главная сессия для индексов и золота',
       active: true,
       countdown: `до закрытия ${fmt(20)}`,
       hotAssets: ['NAS100', 'XAUUSD'],
@@ -44,7 +41,6 @@ function getSessionInfo(now: Date): SessionInfo {
   if (isLondon) {
     return {
       name: 'LONDON',
-      sub: 'Утренняя ликвидность и sweep’ы',
       active: true,
       countdown: `до открытия NY ${fmt(13.5)}`,
       hotAssets: ['UK100', 'XAUUSD'],
@@ -53,7 +49,6 @@ function getSessionInfo(now: Date): SessionInfo {
   if (isAsia) {
     return {
       name: 'ASIA',
-      sub: 'Формирование диапазона · ждём Лондон',
       active: true,
       countdown: `до открытия LDN ${fmt(8)}`,
       hotAssets: ['XAUUSD'],
@@ -61,23 +56,24 @@ function getSessionInfo(now: Date): SessionInfo {
   }
   return {
     name: 'CLOSED',
-    sub: 'Тихое окно · подготовка плана',
     active: false,
     countdown: `до Asia ${fmt(0)}`,
     hotAssets: [],
   };
 }
 
-const MANTRAS = [
-  'Дисциплина платит больше, чем угадывание.',
-  'Нет сетапа — нет сделки. Защищай -5R.',
-  'Жди подтверждение. Не гонись за свечой.',
-  'Качество входа важнее количества сделок.',
+const QUOTES = [
+  'Stay locked in — count it up.',
+  'Lüh calm, lüh paid.',
+  'No emotion, just execution.',
+  '2093 vision — trust the edge.',
+  'Big racks come from small risk.',
+  'Too rich to chase a bad candle.',
 ];
 
 export const SessionBanner: React.FC = () => {
   const [now, setNow] = useState(() => new Date());
-  const mantra = MANTRAS[now.getDay() % MANTRAS.length];
+  const [quoteIdx, setQuoteIdx] = useState(() => new Date().getDay() % QUOTES.length);
 
   useEffect(() => {
     const id = setInterval(() => setNow(new Date()), 30000);
@@ -89,32 +85,29 @@ export const SessionBanner: React.FC = () => {
 
   return (
     <div className="m-card relative overflow-hidden p-4 sm:p-5 space-y-3.5">
-      {/* Subtle slowly rotating Kuro sunburst watermark */}
+      {/* Slowly rotating Kuro sunburst watermark */}
       <img
         src="./kuro-sun-192.png"
         alt=""
         aria-hidden="true"
-        className="pointer-events-none select-none absolute -right-10 -top-10 w-44 h-44 opacity-[0.14] animate-[spin_42s_linear_infinite] mix-blend-screen"
+        className="pointer-events-none select-none absolute -right-10 -top-10 w-44 h-44 opacity-[0.16] animate-[spin_42s_linear_infinite] mix-blend-screen"
       />
 
-      <div className="relative z-10 flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <div className="flex items-center gap-2">
-            <span className="relative flex h-2.5 w-2.5 shrink-0">
-              {info.active && (
-                <span
-                  className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-65"
-                  style={{ background: '#c42b3e' }}
-                />
-              )}
+      <div className="relative z-10 flex items-center justify-between gap-3">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <span className="relative flex h-2.5 w-2.5 shrink-0">
+            {info.active && (
               <span
-                className="relative inline-flex rounded-full h-2.5 w-2.5"
-                style={{ background: info.active ? '#c42b3e' : '#5c5754' }}
+                className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-65"
+                style={{ background: '#c42b3e' }}
               />
-            </span>
-            <span className="brand-word text-lg sm:text-xl font-bold tracking-[0.06em]">{info.name}</span>
-          </div>
-          <p className="text-xs text-muted mt-1">{info.sub}</p>
+            )}
+            <span
+              className="relative inline-flex rounded-full h-2.5 w-2.5"
+              style={{ background: info.active ? '#c42b3e' : '#5c5754' }}
+            />
+          </span>
+          <span className="brand-word text-lg sm:text-xl font-bold tracking-[0.06em]">{info.name}</span>
         </div>
 
         <div className="text-right shrink-0">
@@ -123,7 +116,7 @@ export const SessionBanner: React.FC = () => {
         </div>
       </div>
 
-      {/* Assets strip */}
+      {/* Assets strip + clickable Yeat-vibe quote */}
       <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t" style={{ borderColor: 'var(--border)' }}>
         <div className="flex items-center gap-1.5">
           {['NAS100', 'UK100', 'XAUUSD'].map((sym) => {
@@ -147,9 +140,16 @@ export const SessionBanner: React.FC = () => {
             );
           })}
         </div>
-        <p className="text-[11px] italic text-muted hidden sm:block">&ldquo;{mantra}&rdquo;</p>
+
+        <button
+          type="button"
+          onClick={() => setQuoteIdx((i) => (i + 1) % QUOTES.length)}
+          className="text-[11px] italic text-muted hover:text-[var(--text)] transition text-left"
+          title="Нажми для следующей фразы"
+        >
+          &ldquo;{QUOTES[quoteIdx]}&rdquo;
+        </button>
       </div>
-      <p className="relative z-10 text-[11px] italic text-muted sm:hidden">&ldquo;{mantra}&rdquo;</p>
     </div>
   );
 };
