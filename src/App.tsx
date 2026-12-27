@@ -296,7 +296,7 @@ export default function App() {
         </header>
 
         {/* Main Content */}
-        <main className="max-w-7xl mx-auto px-4 sm:px-6 pt-2 pb-6">
+        <main key={tab} className="max-w-7xl mx-auto px-4 sm:px-6 pt-2 pb-6 animate-tab-enter">
           {tab === 'home' && (
             <DashboardView
               trades={store.trades}
@@ -369,38 +369,61 @@ export default function App() {
           )}
         </main>
 
-        {/* Mobile Floating Frosted Pill Tab Bar (tuned for iPhone 17 Pro 402×874) */}
+        {/* Mobile Floating Liquid-Chrome Pill Tab Bar with smooth sliding indicator */}
         <nav
-          className="lg:hidden fixed left-1/2 -translate-x-1/2 z-40 m-pill rounded-full p-1.5 flex items-center justify-between w-[calc(100vw-28px)] max-w-[376px] shadow-2xl"
+          className="lg:hidden fixed left-1/2 -translate-x-1/2 z-40 m-pill rounded-full p-1.5 w-[calc(100vw-28px)] max-w-[376px] shadow-2xl"
           style={{ bottom: 'calc(10px + env(safe-area-inset-bottom))' }}
         >
-          {mobileNav.map((item) => {
-            const Icon = item.icon;
-            const active =
-              item.id === 'more'
-                ? moreOpen || tab === 'notes' || tab === 'settings'
-                : tab === item.id;
-            return (
-              <button
-                key={item.id}
-                onClick={() => {
-                  if (item.id === 'more') setMoreOpen(true);
-                  else {
-                    setTab(item.id);
-                    if (item.id !== 'journal') setReviewOnly(false);
-                  }
-                }}
-                className="flex flex-col items-center justify-center flex-1 min-h-[44px] py-1.5 rounded-full transition"
-                style={{
-                  background: active ? 'var(--accent)' : 'transparent',
-                  color: active ? 'var(--accent-ink)' : 'var(--text-muted)',
-                }}
-              >
-                <Icon className="w-[18px] h-[18px]" />
-                <span className="text-[10px] font-medium mt-0.5 leading-none">{item.label}</span>
-              </button>
-            );
-          })}
+          <div className="relative grid grid-cols-5 items-center">
+            {(() => {
+              const activeIndex = moreOpen || tab === 'notes' || tab === 'settings'
+                ? 4
+                : Math.max(0, mobileNav.findIndex((m) => m.id === tab));
+              return (
+                <div
+                  aria-hidden="true"
+                  className="nav-spring-pill pointer-events-none absolute top-0 bottom-0 left-0 w-1/5 rounded-full"
+                  style={{ transform: `translateX(${activeIndex * 100}%)` }}
+                />
+              );
+            })()}
+            {mobileNav.map((item) => {
+              const Icon = item.icon;
+              const active =
+                item.id === 'more'
+                  ? moreOpen || tab === 'notes' || tab === 'settings'
+                  : tab === item.id;
+              return (
+                <button
+                  key={item.id}
+                  onClick={() => {
+                    if (item.id === 'more') setMoreOpen(true);
+                    else {
+                      setTab(item.id);
+                      if (item.id !== 'journal') setReviewOnly(false);
+                    }
+                  }}
+                  className="relative z-10 flex flex-col items-center justify-center min-h-[46px] py-1.5 rounded-full transition-transform duration-150 active:scale-90"
+                  style={{
+                    color: active ? '#0b0a0c' : 'var(--text-muted)',
+                  }}
+                >
+                  <Icon
+                    className={`w-[18px] h-[18px] transition-all duration-300 ${
+                      active ? 'nav-icon-active stroke-[2.3]' : 'stroke-[1.8]'
+                    }`}
+                  />
+                  <span
+                    className={`text-[10px] mt-0.5 leading-none transition-all duration-300 ${
+                      active ? 'font-bold tracking-tight' : 'font-medium'
+                    }`}
+                  >
+                    {item.label}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         </nav>
       </div>
 
