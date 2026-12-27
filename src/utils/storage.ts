@@ -18,12 +18,12 @@ export function loadStore(): JournalStore {
       ...t,
       symbol: t.symbol === 'USTEC' ? 'NAS100' : t.symbol,
     }));
-    const styleVerKey = 'kuro_style_2093_applied';
+    const styleVerKey = 'kuro_style_adl_applied';
     const rawSettings = { ...INITIAL_STORE.settings, ...(parsed.settings ?? {}) };
     if (!localStorage.getItem(styleVerKey)) {
       rawSettings.appearance = 'dark';
       rawSettings.themeId = 'aurora';
-      rawSettings.accentColor = '#B8FF2C';
+      rawSettings.accentColor = '#E8E4DE';
       rawSettings.cardRoundness = 16;
       localStorage.setItem(styleVerKey, '1');
     }
