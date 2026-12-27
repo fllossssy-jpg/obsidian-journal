@@ -291,9 +291,9 @@ export const DashboardView: React.FC<Props> = ({
         </button>
       </div>
 
-      {/* Main Top Grid: Net P&L + Curve | Today Panel */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <section className="m-card p-5 lg:col-span-8 flex flex-col justify-between">
+      {/* Main Top Card: Full-width Net P&L + Equity Curve */}
+      <div className="grid grid-cols-1 gap-4">
+        <section className="m-card p-5 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
@@ -393,63 +393,6 @@ export const DashboardView: React.FC<Props> = ({
               </ResponsiveContainer>
             )}
           </div>
-        </section>
-
-        {/* Today Panel */}
-        <section className="m-card p-5 lg:col-span-4 flex flex-col justify-between">
-          <div>
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-xs uppercase tracking-[0.12em] text-muted font-medium">Today</p>
-                <p className="text-sm font-medium mt-0.5">
-                  {new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}
-                </p>
-              </div>
-              <span className={`text-sm font-mono font-semibold ${pnlColorClass(todayPnl, settings.pnlColorMode)}`}>
-                {formatMoney(todayPnl, settings, { signed: true })}
-              </span>
-            </div>
-
-            <div className="mt-4 flex items-center justify-between">
-              <span className="text-xs text-muted">Daily checklist</span>
-              <span className="text-[11px] font-mono px-2 py-0.5 rounded-full border" style={{ borderColor: 'var(--border)' }}>
-                Rules {checkedCount}/{checklist.length}
-              </span>
-            </div>
-
-            <div className="mt-2.5 space-y-1.5">
-              {checklist.slice(0, 4).map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => onToggleCheck(item.id)}
-                  className="w-full flex items-start gap-2.5 text-left p-2.5 rounded-xl border transition hover:bg-white/5"
-                  style={{ borderColor: item.checked ? 'var(--accent)' : 'var(--border)' }}
-                >
-                  <span
-                    className="mt-0.5 w-4 h-4 rounded-md flex items-center justify-center shrink-0 border"
-                    style={{
-                      background: item.checked ? 'var(--accent)' : 'transparent',
-                      borderColor: item.checked ? 'var(--accent)' : 'var(--border-strong)',
-                      color: 'var(--accent-ink)',
-                    }}
-                  >
-                    {item.checked && <Check className="w-3 h-3 stroke-[3]" />}
-                  </span>
-                  <span className={`text-xs leading-snug ${item.checked ? 'line-through text-muted' : ''}`}>
-                    {item.label}
-                  </span>
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <button
-            onClick={onOpenSidebar}
-            className="mt-4 w-full py-2.5 rounded-full text-xs font-medium border hover:bg-white/5 transition flex items-center justify-center gap-1.5"
-            style={{ borderColor: 'var(--border)' }}
-          >
-            Edit plan &amp; checklist <ArrowRight className="w-3.5 h-3.5" />
-          </button>
         </section>
       </div>
 
